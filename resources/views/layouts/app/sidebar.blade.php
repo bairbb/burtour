@@ -11,16 +11,19 @@
             </flux:sidebar.header>
 
             <flux:sidebar.nav>
-                <flux:sidebar.group :heading="__('Platform')" class="grid">
+                <flux:sidebar.group class="grid">
                     <flux:sidebar.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>
-                        {{ __('Dashboard') }}
+                        {{ __('Дашборд') }}
+                    </flux:sidebar.item>
+                    <flux:sidebar.item icon="home" :href="route('dashboard.places.list')" :current="request()->routeIs('dashboard.places.list')" wire:navigate>
+                        {{ __('Места') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
             </flux:sidebar.nav>
 
             <flux:spacer />
 
-            <flux:sidebar.nav>
+            {{-- <flux:sidebar.nav>
                 <flux:sidebar.item icon="folder-git-2" href="https://github.com/laravel/livewire-starter-kit" target="_blank">
                     {{ __('Repository') }}
                 </flux:sidebar.item>
@@ -28,22 +31,22 @@
                 <flux:sidebar.item icon="book-open-text" href="https://laravel.com/docs/starter-kits#livewire" target="_blank">
                     {{ __('Documentation') }}
                 </flux:sidebar.item>
-            </flux:sidebar.nav>
+            </flux:sidebar.nav> --}}
 
             <x-desktop-user-menu class="hidden lg:block" :name="auth()->user()->name" />
         </flux:sidebar>
 
         <!-- Mobile User Menu -->
-        <flux:header class="lg:hidden">
-            <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left" />
+        <flux:header class="">
+            <flux:sidebar.toggle class="lg:hidden" icon="bars-3" inset="left" />
 
             <flux:spacer />
 
-            <flux:dropdown position="top" align="end">
-                <flux:profile
+            {{-- <flux:dropdown position="top" align="end"> --}}
+                {{-- <flux:profile
                     :initials="auth()->user()->initials()"
                     icon-trailing="chevron-down"
-                />
+                /> --}}
 
                 <flux:menu>
                     <flux:menu.radio.group>
@@ -66,7 +69,7 @@
 
                     <flux:menu.radio.group>
                         <flux:menu.item :href="route('profile.edit')" icon="cog" wire:navigate>
-                            {{ __('Settings') }}
+                            {{ __('Настройки') }}
                         </flux:menu.item>
                     </flux:menu.radio.group>
 
@@ -81,11 +84,11 @@
                             class="w-full cursor-pointer"
                             data-test="logout-button"
                         >
-                            {{ __('Log Out') }}
+                            {{ __('Выйти') }}
                         </flux:menu.item>
                     </form>
                 </flux:menu>
-            </flux:dropdown>
+            {{-- </flux:dropdown> --}}
         </flux:header>
 
         {{ $slot }}
